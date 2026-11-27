@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EAX Settings | Mic Reverb LX</title>
+<style>
+:root{--bg:#e9eef6;--card:#f4f7fb;--ink:#101722;--mut:#4a586d;--blue:#0b4f9c;--h1:#0a3f86;--h2:#0e66bd;--tabs:#a9b5ca;--tab:#e7edf6;--line:#94a3bb;--track:#d9dee7;--thumb:#fff;--list:#fff;--ok:#1a9a4b;--bad:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1119;--card:#131b27;--ink:#e8eef7;--mut:#9fb0c8;--blue:#3b8ee8;--h1:#0a2f66;--h2:#0b4a92;--tabs:#1a2536;--tab:#222f44;--line:#3a4a64;--track:#2b3648;--thumb:#e9eef6;--list:#0f1620;--ok:#37c06f;--bad:#ef6b5b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1119;--card:#131b27;--ink:#e8eef7;--mut:#9fb0c8;--blue:#3b8ee8;--h1:#0a2f66;--h2:#0b4a92;--tabs:#1a2536;--tab:#222f44;--line:#3a4a64;--track:#2b3648;--thumb:#e9eef6;--list:#0f1620;--ok:#37c06f;--bad:#ef6b5b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,Arial,sans-serif;font-size:16px}
+.app{max-width:560px;margin:0 auto;background:var(--card);min-height:100vh}
+header{background:linear-gradient(var(--h2),var(--h1));color:#fff;padding:18px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:1.1rem;font-weight:700}
+header small{display:block;opacity:.8;font-size:.8rem;margin-top:2px}
+.tabs{display:flex;gap:6px;padding:10px;background:var(--tabs)}
+.tabs button{flex:1;padding:12px 4px;font:inherit;font-size:.88rem;color:var(--blue);background:var(--tab);border:2px solid;border-color:#fff var(--line) var(--line) #fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);font-weight:700}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 14px 4px}
+#mic{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap}
+#mic.on{background:var(--bad)}
+.meter{flex:1;height:12px;border-radius:6px;background:var(--track);overflow:hidden;direction:ltr}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .06s}
+#st{margin:0;padding:4px 14px 8px;font-size:.85rem;color:var(--mut);min-height:2.4em}
+#st.err{color:var(--bad)}
+.pane{display:none;padding:6px 14px 28px}
+.pane.on{display:block}
+.sub{margin:6px 0 14px;font-size:.95rem}
+.chk{display:flex;justify-content:flex-start;align-items:center;gap:12px;margin:10px 0 14px;font-weight:700;font-size:1.05rem}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border-radius:8px;border:2px solid var(--line);background:var(--list);position:relative;cursor:pointer;flex:none}
+input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:9px;top:3px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.box{border:2px solid var(--line);padding:14px}
+.cols{display:flex;gap:14px;flex-wrap:wrap}
+.cols>div{flex:1 1 120px;min-width:0}
+.lbl{font-size:1rem}
+.big{font-weight:700;font-size:1.15rem;margin:10px 0 18px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:10px 0 2px;direction:rtl}
+.row b{font-weight:400;direction:ltr}
+.list{border:2px solid var(--line);background:var(--list);height:270px;overflow-y:auto;margin-top:10px}
+.list div{padding:14px 12px;cursor:pointer}
+.list div[aria-selected=true]{background:var(--blue);color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(to right,var(--blue) var(--v,50%),var(--track) var(--v,50%))}
+input[type=range][dir=rtl]::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--blue) var(--v,50%),var(--track) var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:26px;border-radius:14px;background:var(--thumb);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.35);margin-top:-8px}
+input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:6px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:40px;height:24px;border-radius:14px;background:var(--thumb);border:1px solid var(--line)}
+.eq{display:grid;grid-template-columns:64px 1fr 62px;align-items:center;gap:8px;margin:4px 0}
+.eq span:last-child{direction:ltr;text-align:left;font-size:.85rem;color:var(--mut)}
+.btn{font:inherit;padding:9px 16px;border-radius:8px;border:2px solid var(--line);background:var(--tab);color:var(--blue);cursor:pointer;margin-top:10px}
+.hint{font-size:.85rem;color:var(--mut);margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1 dir="ltr">EAX SETTINGS | Mic Reverb LX</h1>
+  <div dir="ltr">VOICE FX LAB<small>Web Audio DSP</small></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="fx" aria-selected="true">Effects 🔊</button>
+  <button role="tab" data-t="cm" aria-selected="false">CMSS 3D 🎧</button>
+  <button role="tab" data-t="cl" aria-selected="false">Clean-up 🧹</button>
+  <button role="tab" data-t="eq" aria-selected="false">Equalizer 🎚</button>
+</nav>
+<div class="bar"><button id="mic">🎙 تشغيل المايك</button><div class="meter"><i id="lvl"></i></div></div>
+<p id="st">المايك متوقف. اضغط تشغيل المايك ثم اسمح بالإذن. استخدم سماعات لتجنب الصدى.</p>
+
+<section class="pane on" id="p-fx">
+  <p class="sub">EAX-style Audio Effects Engine — Web Audio DSP</p>
+  <label class="chk"><input type="checkbox" id="fxOn" checked><span>Enable Audio Effects</span></label>
+  <div class="box"><div class="cols">
+    <div><div class="lbl">Environment</div><div class="list" id="env" role="listbox"></div></div>
+    <div>
+      <div class="lbl">Active Preset</div>
+      <div class="big" id="pname">Haunted Cavern</div>
+      <div class="row"><span>Effects Amount</span><b id="amtV">26</b></div>
+      <input type="range" id="amt" min="0" max="100" value="26" dir="rtl">
+      <div class="row"><span>Output Volume</span><b id="volV">80</b></div>
+      <input type="range" id="vol" min="0" max="100" value="80" dir="rtl">
+    </div>
+  </div></div>
+</section>
+
+<section class="pane" id="p-cm">
+  <label class="chk"><input type="checkbox" id="cmOn" checked><span>Enable CMSS 3D</span></label>
+  <div class="row"><span>Stereo Width</span><b id="widV">30</b></div>
+  <input type="range" id="wid" min="0" max="100" value="30" dir="rtl">
+  <div class="row"><span>Orbit Speed</span><b id="orbV">0</b></div>
+  <input type="range" id="orb" min="0" max="100" value="0" dir="rtl">
+  <p class="hint">Orbit يحرّك الصوت يمينًا ويسارًا حولك. يظهر الأثر بوضوح مع السماعات.</p>
+</section>
+
+<section class="pane" id="p-cl">
+  <label class="chk"><input type="checkbox" id="hp" checked><span>Low-cut filter (80 Hz)</span></label>
+  <label class="chk"><input type="checkbox" id="gOn"><span>Noise Gate</span></label>
+  <div class="row"><span>Gate Threshold</span><b id="gtV">-55 dB</b></div>
+  <input type="range" id="gt" min="-80" max="-20" value="-55" dir="rtl">
+  <label class="chk"><input type="checkbox" id="cp"><span>Voice Leveler</span></label>
+  <p class="hint">Noise Gate يكتم الصوت عندما يكون أقل من الحد المحدد. Leveler يقرّب الأصوات العالية والمنخفضة من بعضها.</p>
+</section>
+
+<section class="pane" id="p-eq">
+  <label class="chk"><input type="checkbox" id="eqOn" checked><span>Enable Equalizer</span></label>
+  <div id="eqs"></div>
+  <button class="btn" id="eqR">Reset</button>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ENV={
+ "Off":{d:0},
+ "Bathroom":{d:1.5,pre:.005,damp:8000},
+ "Church":{d:3.6,pre:.02,damp:4500},
+ "Concert Hall":{d:2.8,pre:.03,damp:6000},
+ "Garage":{d:1.8,pre:.01,damp:5000},
+ "Haunted Cavern":{d:5.5,pre:.06,damp:2600},
+ "Indoor Arena":{d:3.2,pre:.05,damp:5000},
+ "Living Room":{d:.6,pre:.008,damp:4000},
+ "Sewer Pipe":{d:2.5,pre:.01,damp:3000},
+ "Underwater":{d:2,pre:0,damp:900}
+};
+const FR=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const S={fxOn:true,env:"Haunted Cavern",amt:26,vol:80,cm:true,wid:30,orb:0,hp:true,gOn:false,gt:-55,cp:false,eqOn:true,eq:FR.map(()=>0)};
+let ctx,stream,N={},running=false;
+
+function fill(el){el.style.setProperty('--v',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+function makeIR(e){
+ const sr=ctx.sampleRate,len=Math.floor(sr*(e.d+e.pre)),b=ctx.createBuffer(2,len,sr);
+ for(let c=0;c<2;c++){const ch=b.getChannelData(c);let lp=0;
+  for(let i=0;i<len;i++){const t=i/sr-e.pre;if(t<0)continue;
+   const fc=300+e.damp*Math.exp(-1.8*t/e.d),k=1-Math.exp(-2*Math.PI*fc/sr);
+   lp+=k*((Math.random()*2-1)-lp);
+   ch[i]=lp*Math.exp(-6.9*t/e.d)*(1+2*k)}}
+ return b}
+function apply(){
+ if(!ctx)return;const t=ctx.currentTime,tc=.03,e=ENV[S.env];
+ N.hp.frequency.setTargetAtTime(S.hp?80:10,t,tc);
+ N.cp.threshold.setTargetAtTime(S.cp?-32:0,t,tc);N.cp.ratio.setTargetAtTime(S.cp?4:1,t,tc);
+ N.eq.forEach((f,i)=>f.gain.setTargetAtTime(S.eqOn?S.eq[i]:0,t,tc));
+ const w=S.cm?S.wid/100:0;N.dl.delayTime.setTargetAtTime(w*.014,t,tc);
+ N.depth.gain.setTargetAtTime(S.cm&&S.orb>0?.9:0,t,tc);
+ N.lfo.frequency.setTargetAtTime(.05+S.orb/100*1.2,t,tc);
+ const on=S.fxOn&&e.d>0;
+ N.wet.gain.setTargetAtTime(on?S.amt/100*1.3:0,t,tc);
+ N.dry.gain.setTargetAtTime(on?1-S.amt/100*.45:1,t,tc);
+ N.master.gain.setTargetAtTime(S.vol/100,t,tc)}
+function loadIR(){if(!ctx)return;const e=ENV[S.env];if(e.d>0)N.conv.buffer=makeIR(e);apply()}
+
+function setStatus(m,err){const s=$('#st');s.textContent=m;s.className=err?'err':''}
+function micPolicy(){try{const p=document.permissionsPolicy||document.featurePolicy;return p?p.allowsFeature('microphone'):null}catch(e){return null}}
+async function explain(err){
+ const n=(err&&err.name)||'Error';let m;
+ if(micPolicy()===false||(n==='NotAllowedError'&&window.self!==window.top&&micPolicy()!==true))m='إطار Claude يمنع المايك في الصفحات المنشورة، والمتصفح يرفض الطلب قبل أن يظهر لك أي إذن. الحل: نزّل الملف وافتحه خارج Claude، على رابط https أو على localhost.';
+ else if(n==='NotAllowedError')m='تم رفض إذن المايك. اضغط على أيقونة القفل بجانب العنوان، اسمح بالمايك ثم أعد المحاولة.';
+ else if(n==='NotFoundError')m='لم يُعثر على مايك في هذا الجهاز.';
+ else if(n==='NotReadableError')m='المايك مستخدم في تطبيق آخر. أغلق ذلك التطبيق ثم أعد المحاولة.';
+ else m='تعذّر تشغيل المايك.';
+ setStatus(m+' ['+n+']',1)}
+async function start(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus('هذا المتصفح لا يدعم الوصول إلى المايك.',1);return}
+ setStatus('جارٍ طلب إذن المايك…');
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ catch(err){await explain(err);return}
+ ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+ await ctx.resume();
+ const src=ctx.createMediaStreamSource(stream);
+ N.hp=ctx.createBiquadFilter();N.hp.type='highpass';
+ N.an0=ctx.createAnalyser();N.an0.fftSize=1024;
+ N.gate=ctx.createGain();
+ N.cp=ctx.createDynamicsCompressor();
+ N.eq=FR.map(f=>{const b=ctx.createBiquadFilter();b.type='peaking';b.frequency.value=f;b.Q.value=1.4;return b});
+ N.mono=ctx.createGain();N.mono.channelCount=1;N.mono.channelCountMode='explicit';
+ N.dl=ctx.createDelay(.05);
+ const mg=ctx.createChannelMerger(2);
+ N.pan=ctx.createStereoPanner();
+ N.lfo=ctx.createOscillator();N.depth=ctx.createGain();N.depth.gain.value=0;
+ N.conv=ctx.createConvolver();N.dry=ctx.createGain();N.wet=ctx.createGain();N.master=ctx.createGain();
+ N.out=ctx.createAnalyser();N.out.fftSize=1024;
+ src.connect(N.hp);N.hp.connect(N.an0);N.hp.connect(N.gate);N.gate.connect(N.cp);
+ let p=N.cp;N.eq.forEach(f=>{p.connect(f);p=f});p.connect(N.mono);
+ N.mono.connect(mg,0,0);N.mono.connect(N.dl);N.dl.connect(mg,0,1);
+ mg.connect(N.pan);N.lfo.connect(N.depth);N.depth.connect(N.pan.pan);N.lfo.start();
+ N.pan.connect(N.dry);N.pan.connect(N.conv);N.conv.connect(N.wet);
+ N.dry.connect(N.master);N.wet.connect(N.master);N.master.connect(N.out);N.out.connect(ctx.destination);
+ loadIR();running=true;
+ $('#mic').textContent='⏹ إيقاف المايك';$('#mic').classList.add('on');
+ setStatus('المايك يعمل. تحدّث الآن واسمع التأثير. استخدم سماعات لتجنب الصدى.');
+ loop()}
+function stop(){
+ running=false;stream.getTracks().forEach(t=>t.stop());ctx.close();ctx=null;N={};
+ $('#mic').textContent='🎙 تشغيل المايك';$('#mic').classList.remove('on');
+ $('#lvl').style.width='0';setStatus('المايك متوقف.')}
+function loop(){
+ if(!running)return;
+ const a=new Float32Array(1024);
+ N.an0.getFloatTimeDomainData(a);let s=0;for(const v of a)s+=v*v;
+ const db=20*Math.log10(Math.sqrt(s/a.length)+1e-9);
+ N.gate.gain.setTargetAtTime(S.gOn&&db<S.gt?0:1,ctx.currentTime,.03);
+ N.out.getFloatTimeDomainData(a);let pk=0;for(const v of a)pk=Math.max(pk,Math.abs(v));
+ $('#lvl').style.width=Math.min(100,pk*140)+'%';
+ requestAnimationFrame(loop)}
+$('#mic').onclick=()=>running?stop():start();
+
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t))});
+
+// environment list
+const list=$('#env');
+Object.keys(ENV).forEach(n=>{const d=document.createElement('div');d.textContent=n;d.setAttribute('role','option');
+ d.setAttribute('aria-selected',n===S.env);
+ d.onclick=()=>{S.env=n;$('#pname').textContent=n;list.querySelectorAll('div').forEach(x=>x.setAttribute('aria-selected',x===d));loadIR()};
+ list.appendChild(d)});
+setTimeout(()=>{const s=list.querySelector('[aria-selected=true]');if(s)list.scrollTop=s.offsetTop-90},0);
+
+// controls
+function bindR(id,key,vid,fmt){const el=$('#'+id);const up=()=>{S[key]=+el.value;fill(el);$('#'+vid).textContent=fmt?fmt(el.value):el.value;apply()};el.oninput=up;up()}
+function bindC(id,key){const el=$('#'+id);el.checked=S[key];el.onchange=()=>{S[key]=el.checked;apply()}}
+bindR('amt','amt','amtV');bindR('vol','vol','volV');bindR('wid','wid','widV');bindR('orb','orb','orbV');
+bindR('gt','gt','gtV',v=>v+' dB');
+bindC('fxOn','fxOn');bindC('cmOn','cm');bindC('hp','hp');bindC('gOn','gOn');bindC('cp','cp');bindC('eqOn','eqOn');
+
+// equalizer
+const eqs=$('#eqs');
+FR.forEach((f,i)=>{const r=document.createElement('div');r.className='eq';
+ const lb=f>=1000?(f/1000)+' kHz':f+' Hz';
+ r.innerHTML='<span>'+lb+'</span><input type="range" min="-12" max="12" step="1" value="0"><span>0 dB</span>';
+ const inp=r.querySelector('input'),val=r.lastChild;fill(inp);
+ inp.oninput=()=>{S.eq[i]=+inp.value;fill(inp);val.textContent=(inp.value>0?'+':'')+inp.value+' dB';apply()};
+ eqs.appendChild(r)});
+$('#eqR').onclick=()=>{S.eq=FR.map(()=>0);eqs.querySelectorAll('input').forEach((x,i)=>{x.value=0;fill(x);eqs.children[i].lastChild.textContent='0 dB'});apply()};
+</script>
+</body>
+</html>
